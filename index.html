@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fffaf1">
+  <title>Bagel · A coding lab for AI agents</title>
+  <meta name="description" content="Bagel helps students learn how AI agents work by tracing failures, reviewing proposed changes, and explaining a fix. Walk through an example from a chess bot.">
+  <link rel="icon" href="assets/bagel.png">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="replay.js" defer></script>
+</head>
+<body id="top">
+  <header class="wrap">
+    <a href="#top" class="brand" aria-label="Bagel home"><span class="mark"></span><span class="word">bagel</span></a>
+    <nav aria-label="Page sections"><a href="#example">Example</a><a href="#lab">Inside Bagel</a></nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="intro">
+        <p class="tag"><span class="spark" aria-hidden="true"></span> An interactive coding lab</p>
+        <h1 id="title">Learn how AI agents work by <em>debugging one.</em></h1>
+        <p class="lead">In Bagel, students trace a failing Python program, ask an engineering agent for a change, and explain the fix to a personal tutor.</p>
+      </div>
+      <section id="example" aria-labelledby="question">
+        <div class="bar"><span><span aria-hidden="true" class="light"></span>Example replay</span><span>Chess bot</span></div>
+        <div class="play">
+          <h2 id="question">Why does the rook repeat an illegal move?</h2>
+          <div class="scene">
+            <div class="board" aria-hidden="true">
+              <svg viewBox="0 0 128 128" fill="none">
+                <defs>
+                  <pattern id="squares" width="64" height="64" patternUnits="userSpaceOnUse"><path fill="#e3d5ec" d="M0 0h32v32H0zM32 32h32v32H32z"/></pattern>
+                </defs>
+                <rect width="128" height="128" fill="#faf3ff"/>
+                <rect width="128" height="128" fill="url(#squares)"/>
+                <path fill="#ffe19f" d="M32 96h32v32H32z"/>
+                <g class="diagonal">
+                  <path fill="#ffcbda" d="M96 32h32v32H96z"/>
+                  <path stroke="#b4124b" stroke-width="3" stroke-dasharray="5 3" d="m61 99 38-38"/>
+                  <path stroke="#b4124b" stroke-width="4" d="m105 41 14 14m0-14-14 14"/>
+                </g>
+                <g class="straight">
+                  <path fill="#a7e9cc" d="M32 32h32v32H32z"/>
+                  <path stroke="#127150" stroke-width="3" stroke-dasharray="5 3" d="M48 96V66"/>
+                </g>
+                <g class="rook">
+                  <path fill="#281630" d="M37 101h5v4h3v-4h6v4h3v-4h5v9h-3v3h-2v5h3v2h3v4H36v-4h3v-2h3v-5h-2v-3h-3z"/>
+                  <path stroke="#fff2c9" stroke-width="1.5" d="M41 110h14m-13 8h12"/>
+                </g>
+              </svg>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <p id="step" class="step">1 of 3 · First attempt</p>
+              <p id="story">The bot tries a diagonal move. The chess tool rejects it. A rook moves along a row or column.</p>
+            </div>
+          </div>
+          <div class="controls" hidden>
+            <button class="prev" type="button" disabled>Back</button>
+            <button class="next" type="button">Check the bot’s memory</button>
+          </div>
+          <noscript>The bot saves its request but loses the rejection. Keeping both lets it choose a legal move on the next turn.</noscript>
+        </div>
+      </section>
+    </section>
+    <section id="lab" aria-labelledby="lab-title">
+      <div class="wrap">
+        <h2 id="lab-title">Inside Bagel</h2>
+        <div class="features">
+          <article>
+            <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 4h26v23H3zM3 10h26M8 7h1m3 0h1M9 15l4 4-4 4m8-1h6"/></svg>
+            <h3>Trace the failure</h3>
+            <p>Replay each decision alongside the Python code. Compare what a tool returned with what the agent saw on its next turn.</p>
+          </article>
+          <article>
+            <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M10 8l-8 8 8 8m12-16 8 8-8 8M19 4l-6 24"/></svg>
+            <h3>Direct the engineer</h3>
+            <p>Describe a change in plain language. Review the proposed edit, or write it yourself, then run the code on fresh inputs.</p>
+          </article>
+          <article>
+            <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 4h22q2 0 2 2v15q0 2-2 2H15l-8 6v-6H5q-2 0-2-2V6q0-2 2-2zM9 11h14M9 16h8"/></svg>
+            <h3>Explain your reasoning</h3>
+            <p>Talk or type through the fix. The tutor asks follow-up questions based on the run and adapts its guidance as you practice.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><strong>Bagel</strong><span>Educational prototype · The full lab currently runs locally.</span></footer>
+</body>
+</html>
